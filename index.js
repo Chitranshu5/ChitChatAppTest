@@ -15,12 +15,14 @@ connectDB();
 app.use(express.json({ limit: "10mb" }));
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://jolly-concha-8b60c6.netlify.app",
+    ],
     credentials: true,
-  })
+  }),
 );
 app.use(cookieParser());
-
 
 app.get("/", (req, res) => {
   res.send("Hello from server");
